@@ -5,18 +5,18 @@ class SoftwareEngineer:
         self.skills = []
 
     def learn_skill(self, skill : str) -> None:
-        self.skills.append(skill)
+        self.skills.extend(skill)
 
 class FrontendDeveloper(SoftwareEngineer):
 
     def __init__(self, name : str) -> None:
         super().__init__(name)
         if not "JavaScript" in self.skills:
-            self.skills.append("JavaScript")
+            self.skills.extend("JavaScript")
         if not "HTML" in self.skills:
-            self.skills.append("HTML")
+            self.skills.extend("HTML")
         if not "CSS" in self.skills:
-            self.skills.append("CSS")
+            self.skills.extend("CSS")
 
     def create_awesome_web_page(self) -> str:
         print(f"{self.name} is creating a webpage...")
@@ -28,11 +28,11 @@ class BackendDeveloper(SoftwareEngineer):
     def __init__(self, name : str) -> None:
         super().__init__(name)
         if not "Python" in self.skills:
-            self.skills.append("Python")
+            self.skills.extend("Python")
         if not "SQL" in self.skills:
-            self.skills.append("SQL")
+            self.skills.extend("SQL")
         if not "Django" in self.skills:
-            self.skills.append("Django")
+            self.skills.extend("Django")
 
     def create_powerful_api(self) -> str:
         print(f"{self.name} is creating an API...")
@@ -44,22 +44,17 @@ class AndroidDeveloper(SoftwareEngineer):
     def __init__(self, name : str) -> None:
         super().__init__(name)
         if not "Java" in self.skills:
-            self.skills.append("Java")
+            self.skills.extend("Java")
         if not "Android studio" in self.skills:
-            self.skills.append("Android studio")
+            self.skills.extend("Android studio")
 
     def create_smooth_mobile_app(self) -> str:
         print(f"{self.name} is creating a mobile app...")
-
         return "Ads every three swipes"
 
 class FullStackDeveloper(BackendDeveloper, FrontendDeveloper, SoftwareEngineer):
 
-    def __init__(self, name : str) -> None:
-        super().__init__(name)
-
     def create_web_application(self) -> None:
         print(f"{self.name} started creating a web application...")
-
         self.create_powerful_api()
         self.create_awesome_web_page()
