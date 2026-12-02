@@ -6,6 +6,7 @@ class SoftwareEngineer:
     def learn_skill(self, skill : str) -> None:
         self.skills.append(skill)
 
+
 class FrontendDeveloper(SoftwareEngineer):
     def __init__(self, name : str) -> None:
         super().__init__(name)
@@ -15,6 +16,7 @@ class FrontendDeveloper(SoftwareEngineer):
         print(f"{self.name} is creating a webpage...")
 
         return "<h1>Hello world</h1>"
+
 
 class BackendDeveloper(SoftwareEngineer):
     def __init__(self, name : str) -> None:
@@ -26,6 +28,7 @@ class BackendDeveloper(SoftwareEngineer):
 
         return "http://127.0.0.1:8000"
 
+
 class AndroidDeveloper(SoftwareEngineer):
     def __init__(self, name : str) -> None:
         super().__init__(name)
@@ -35,7 +38,12 @@ class AndroidDeveloper(SoftwareEngineer):
         print(f"{self.name} is creating a mobile app...")
         return "Ads every three swipes"
 
-class FullStackDeveloper(BackendDeveloper, FrontendDeveloper, SoftwareEngineer):
+
+class FullStackDeveloper(
+    BackendDeveloper,
+    FrontendDeveloper,
+    SoftwareEngineer
+):
 
     def create_web_application(self) -> None:
         print(f"{self.name} started creating a web application...")
