@@ -5,18 +5,13 @@ class SoftwareEngineer:
         self.skills = []
 
     def learn_skill(self, skill : str) -> None:
-        self.skills.extend(skill)
+        self.skills.append(skill)
 
 class FrontendDeveloper(SoftwareEngineer):
 
     def __init__(self, name : str) -> None:
         super().__init__(name)
-        if not "JavaScript" in self.skills:
-            self.skills.extend("JavaScript")
-        if not "HTML" in self.skills:
-            self.skills.extend("HTML")
-        if not "CSS" in self.skills:
-            self.skills.extend("CSS")
+        self.skills.extend(["JavaScript", "HTML", "CSS"])
 
     def create_awesome_web_page(self) -> str:
         print(f"{self.name} is creating a webpage...")
@@ -27,12 +22,7 @@ class BackendDeveloper(SoftwareEngineer):
 
     def __init__(self, name : str) -> None:
         super().__init__(name)
-        if not "Python" in self.skills:
-            self.skills.extend("Python")
-        if not "SQL" in self.skills:
-            self.skills.extend("SQL")
-        if not "Django" in self.skills:
-            self.skills.extend("Django")
+        self.skills.extend(["Python", "SQL", "Django"])
 
     def create_powerful_api(self) -> str:
         print(f"{self.name} is creating an API...")
@@ -43,10 +33,7 @@ class AndroidDeveloper(SoftwareEngineer):
 
     def __init__(self, name : str) -> None:
         super().__init__(name)
-        if not "Java" in self.skills:
-            self.skills.extend("Java")
-        if not "Android studio" in self.skills:
-            self.skills.extend("Android studio")
+        self.skills.extend(["Java", "Android studio"])
 
     def create_smooth_mobile_app(self) -> str:
         print(f"{self.name} is creating a mobile app...")
