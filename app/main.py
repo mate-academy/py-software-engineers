@@ -45,10 +45,9 @@ class AndroidDeveloper(SoftwareEngineer):
 
 class FullStackDeveloper(BackendDeveloper, FrontendDeveloper):
     def __init__(self, name: str) -> None:
-        super().__init__(name)
-        for skill in FrontendDeveloper.DEFAULT_SKILLS:
-            if skill not in self.skills:
-                self.learn_skill(skill)
+        SoftwareEngineer.__init__(self, name)
+        self.skills.extend(BackendDeveloper.DEFAULT_SKILLS)
+        self.skills.extend(FrontendDeveloper.DEFAULT_SKILLS)
 
     def create_web_application(self) -> None:
         print(f"{self.name} started creating a web application...")
