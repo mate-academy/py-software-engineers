@@ -6,9 +6,6 @@ class SoftwareEngineer:
     def learn_skill(self, skill: str) -> None:
         self.skills.append(skill)
 
-    def get_skills(self) -> str:
-        print(self.skills)
-
 
 class FrontendDeveloper(SoftwareEngineer):
     def __init__(self, name: str) -> None:
@@ -45,4 +42,3 @@ class FullStackDeveloper(FrontendDeveloper, BackendDeveloper):
         print(f"{self.name} started creating a web application...")
         self.create_powerful_api()
         self.create_awesome_web_page()
-
