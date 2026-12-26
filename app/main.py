@@ -1,14 +1,21 @@
 class SoftwareEngineer:
-    skills = []
+    def __init__(self) -> None:
+        self.skills = []
 
 
 class BackendDeveloper(SoftwareEngineer):
-    skills = ["Python", "SQL", "Django"]
+    def __init__(self) -> None:
+        super().__init__()
+        self.skills.extend(["Python", "SQL", "Django"])
 
 
 class FrontendDeveloper(SoftwareEngineer):
-    skills = ["JavaScript", "HTML", "CSS"]
+    def __init__(self) -> None:
+        super().__init__()
+        self.skills.extend(["JavaScript", "HTML", "CSS"])
 
 
 class FullStackDeveloper(BackendDeveloper, FrontendDeveloper):
-    skills = BackendDeveloper.skills + FrontendDeveloper.skills
+    def __init__(self) -> None:
+        BackendDeveloper.__init__(self)
+        self.skills.extend(["JavaScript", "HTML", "CSS"])
